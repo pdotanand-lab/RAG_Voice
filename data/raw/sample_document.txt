@@ -1,0 +1,35 @@
+# Sample Document for RAG Pipeline
+
+## Introduction
+
+This is a sample document to demonstrate the chunking functionality of the RAG calling agent.
+The document processor can handle various file formats including plain text, Markdown, PDF, and DOCX files.
+
+## Features
+
+The chunking module provides the following capabilities:
+
+1. **Multiple File Format Support**: Read and process .txt, .md, .pdf, and .docx files
+2. **Configurable Chunk Size**: Use chunk_size and chunk_overlap settings from app config
+3. **Metadata Tracking**: Each chunk includes source file, chunk index, and total chunks
+4. **Batch Processing**: Process all documents in a directory at once
+
+## How It Works
+
+The chunker uses LangChain's RecursiveCharacterTextSplitter to intelligently split documents
+at natural boundaries like paragraphs and sentences. This ensures that chunks maintain
+semantic coherence and are more meaningful for the RAG retrieval process.
+
+Each chunk is assigned a unique ID based on the filename and chunk index, making it easy
+to track and reference specific parts of documents during retrieval.
+
+## Use Cases
+
+This chunking system is ideal for:
+- Building knowledge bases from documentation
+- Processing large technical documents
+- Creating embeddings for semantic search
+- Supporting question-answering systems
+
+The system automatically saves all processed chunks to data/processed/chunks.json for
+easy integration with the embedding and retrieval pipeline.

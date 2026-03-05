@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  rag-agent:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: rag-calling-agent
+    ports:
+      - "8000:8000"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - CHUNK_SIZE=${CHUNK_SIZE:-500}
+      - CHUNK_OVERLAP=${CHUNK_OVERLAP:-100}
+      - RETRIEVAL_TOP_K=${RETRIEVAL_TOP_K:-5}
+      - LLM_MODEL=${LLM_MODEL:-gpt-4}
+      - LLM_TEMPERATURE=${LLM_TEMPERATURE:-0.2}
+      - SERVER_PORT=8000
+      - SERVER_HOST=0.0.0.0
+      - VECTOR_STORE_TYPE=${VECTOR_STORE_TYPE:-chromadb}
+      - VECTOR_STORE_PATH=/app/data/vector_store
+    volumes:
+      - ./data:/app/data
+      - ./app:/app/app
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/v1/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+networks:
+  default:
+    name: rag-agent-network
